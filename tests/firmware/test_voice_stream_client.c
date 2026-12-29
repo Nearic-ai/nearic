@@ -1239,13 +1239,13 @@ static void test_hero_sync_ws(void)
     const unsigned wakes_before = service_wake_count;
     const unsigned statuses_before = hero_status_sent_count;
     stub_hero_report_now = true;
-    json("{\"type\":\"voice.ready\",\"desiredHero\":{\"heroId\":\"sberkot\",\"displayName\":\"Sberkot\","
+    json("{\"type\":\"voice.ready\",\"desiredHero\":{\"heroId\":\"astro\",\"displayName\":\"Astro\","
          "\"version\":\"1.0.0\","
          "\"sha256\":\"d67915c8a5edd836f20dd4d272a6dd1fc0352ce7f7d2681aae280d0712d37bca\","
          "\"sizeBytes\":700000,\"isBuiltinFallback\":false,"
-         "\"downloadPath\":\"/device/v1/assets/hero_pack/sberkot/1.0.0.nhp\"}}");
+         "\"downloadPath\":\"/device/v1/assets/hero_pack/astro/1.0.0.nhp\"}}");
     assert(hero_assign_count == assigns_before + 1 && service_wake_count == wakes_before + 1);
-    assert(strcmp(last_assigned_hero, "sberkot") == 0 && !last_hero_voice_busy);
+    assert(strcmp(last_assigned_hero, "astro") == 0 && !last_hero_voice_busy);
     tick();
     /* Immediate hero.status confirmation sent when report_now is set. */
     assert(hero_status_sent_count == statuses_before + 1);

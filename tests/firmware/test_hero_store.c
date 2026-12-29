@@ -340,29 +340,29 @@ int main(void)
     assert(!nearic_hero_runtime_has_deferred());
     assert(strcmp(dl_job.hero_id, "gyrobot") == 0);
 
-    /* Superseding with sberkot bumps ws_seq so staging stale gyrobot is rejected cleanly. */
-    size_t sber_len = 0;
-    uint8_t sber_sha[NEARIC_HERO_SHA256_BYTES];
-    uint8_t *sber_bytes = make_pack("sberkot", "1.0.0", 0x77, &sber_len, sber_sha);
-    const nearic_hero_desired_t d_sber = make_desired("sberkot", "1.0.0", sber_sha, sber_len, false);
-    nearic_hero_runtime_set_desired_ws(&d_sber, false, &report_now);
-    const uint32_t sber_seq = nearic_hero_runtime_ws_seq();
-    assert(sber_seq == 3U && !report_now);
+    /* Superseding with astro bumps ws_seq so staging stale gyrobot is rejected cleanly. */
+    size_t astro_len = 0;
+    uint8_t astro_sha[NEARIC_HERO_SHA256_BYTES];
+    uint8_t *astro_bytes = make_pack("astro", "1.0.0", 0x77, &astro_len, astro_sha);
+    const nearic_hero_desired_t d_astro = make_desired("astro", "1.0.0", astro_sha, astro_len, false);
+    nearic_hero_runtime_set_desired_ws(&d_astro, false, &report_now);
+    const uint32_t astro_seq = nearic_hero_runtime_ws_seq();
+    assert(astro_seq == 3U && !report_now);
     assert(nearic_hero_runtime_stage_downloaded_if_current(&dl_job, gyro_bytes, gyro_len, gyro_seq, NULL)
            == ESP_ERR_INVALID_STATE);
 
-    /* Staging sberkot with current ws_seq succeeds, and acquire_for_render commits it. */
-    assert(nearic_hero_runtime_stage_downloaded_if_current(&d_sber, sber_bytes, sber_len, sber_seq, NULL) == ESP_OK);
+    /* Staging astro with current ws_seq succeeds, and acquire_for_render commits it. */
+    assert(nearic_hero_runtime_stage_downloaded_if_current(&d_astro, astro_bytes, astro_len, astro_seq, NULL) == ESP_OK);
     bool switched = false;
     uint32_t gen = 0U;
     const nearic_hero_pack_view_t *active = nearic_hero_runtime_acquire_for_render(true, &gen, &switched);
-    assert(active != NULL && switched && strcmp(active->hero_id, "sberkot") == 0);
+    assert(active != NULL && switched && strcmp(active->hero_id, "astro") == 0);
     nearic_hero_runtime_release_render();
     assert(nearic_hero_runtime_get_report(&rep));
-    assert(strcmp(rep.hero_id, "sberkot") == 0 && rep.sync_status == NEARIC_HERO_SYNC_SYNCED);
+    assert(strcmp(rep.hero_id, "astro") == 0 && rep.sync_status == NEARIC_HERO_SYNC_SYNCED);
 
     nearic_hero_runtime_deinit();
-    free(sber_bytes);
+    free(astro_bytes);
     free(gyro_bytes);
     return 0;
 }
