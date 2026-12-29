@@ -466,10 +466,10 @@ esp_err_t nearic_service_sync(nearic_service_ota_t *ota, const nearic_update_end
         /* Queue a hero download that gets superseded mid-stream by a newer WSS hero.assign:
          * on_hero_chunk must abort cleanly without staging or marking FAILED. */
         mock_hero_desired.present = true;
-        strcpy(mock_hero_desired.hero_id, "sberkot");
+        strcpy(mock_hero_desired.hero_id, "astro");
         strcpy(mock_hero_desired.version, "1.0.0");
         mock_hero_desired.size_bytes = 512U;
-        strcpy(mock_hero_desired.download_path, "/device/v1/assets/hero_pack/sberkot/1.0.0.nhp");
+        strcpy(mock_hero_desired.download_path, "/device/v1/assets/hero_pack/astro/1.0.0.nhp");
         mock_hero_pending_dl = true;
         mock_supersede_mid_download = true;
         output->snapshot = cJSON_Parse("{\"registrationStatus\":\"registered\",\"bindingId\":\"b\","

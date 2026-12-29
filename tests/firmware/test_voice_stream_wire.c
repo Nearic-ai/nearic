@@ -196,10 +196,10 @@ int main(void)
         "\"sha256\":\"8d0fb56597345b77f8e5597371924eb4bd968be8cd3324320fe132d1decdfb3a\","
         "\"sizeBytes\":61440,\"downloadPath\":\"/device/v1/voice/wake-words/claw/1.0.0.tflite\","
         "\"thresholdScaled\":82},"
-        "\"desiredHero\":{\"heroId\":\"sberkot\",\"displayName\":\"Sberkot\",\"version\":\"1.0.0\","
+        "\"desiredHero\":{\"heroId\":\"gyrobot\",\"displayName\":\"Gyrobot\",\"version\":\"1.0.0\","
         "\"sha256\":\"d67915c8a5edd836f20dd4d272a6dd1fc0352ce7f7d2681aae280d0712d37bca\","
-        "\"sizeBytes\":700000,\"isBuiltinFallback\":false,"
-        "\"downloadPath\":\"/device/v1/assets/hero_pack/sberkot/1.0.0.nhp\"}}", &ev));
+        "\"sizeBytes\":681454,\"isBuiltinFallback\":false,"
+        "\"downloadPath\":\"/device/v1/assets/hero_pack/gyrobot/1.0.0.nhp\"}}", &ev));
     assert(ev.kind == NEARIC_VOICE_SERVER_READY);
     assert(ev.has_follow_up_window && ev.follow_up_window_ms == 3000);
     assert(ev.has_wait_cue_delay && ev.wait_cue_delay_ms == 350);
@@ -207,8 +207,8 @@ int main(void)
     assert(strcmp(ev.desired_wake.word_id, "claw") == 0);
     assert(ev.desired_wake.size_bytes == 61440);
     assert(ev.desired_hero.present);
-    assert(strcmp(ev.desired_hero.hero_id, "sberkot") == 0);
-    assert(ev.desired_hero.size_bytes == 700000U);
+    assert(strcmp(ev.desired_hero.hero_id, "gyrobot") == 0);
+    assert(ev.desired_hero.size_bytes == 681454U);
 
     assert(nearic_voice_wire_parse_server_event(
         "{\"type\":\"voice.ready\",\"codec\":\"pcm_s16le_16k\",\"followUpWindowMs\":1500,"
